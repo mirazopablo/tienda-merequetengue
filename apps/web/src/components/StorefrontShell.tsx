@@ -325,6 +325,51 @@ export function StorefrontShell({
           )}
         </section>
 
+        {(storeConfig.features?.wholesaleNotice?.enabled ||
+          storeConfig.features?.customOrders?.enabled) && (
+          <section className="mx-auto max-w-6xl px-4 pb-14">
+            <div className="grid gap-6 md:grid-cols-2">
+              {storeConfig.features?.wholesaleNotice?.enabled && (
+                <div className="rounded-theme border border-border bg-surface p-6">
+                  <span className="inline-block rounded-full bg-accent-soft px-3 py-0.5 text-xs font-semibold text-foreground">
+                    Mayorista artesanal
+                  </span>
+                  <h2 className="mt-3 text-2xl font-bold text-foreground">
+                    {storeConfig.features.wholesaleNotice.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {storeConfig.features.wholesaleNotice.description}
+                  </p>
+                </div>
+              )}
+
+              {storeConfig.features?.customOrders?.enabled && (
+                <div className="rounded-theme border border-secondary/30 bg-surface p-6">
+                  <span className="inline-block rounded-full bg-secondary/15 px-3 py-0.5 text-xs font-semibold text-secondary">
+                    A pedido
+                  </span>
+                  <h2 className="mt-3 text-2xl font-bold text-foreground">
+                    {storeConfig.features.customOrders.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {storeConfig.features.customOrders.description}
+                  </p>
+                  <a
+                    href={`https://wa.me/${storeSettings?.whatsapp_number || storeConfig.whatsappDemoNumber}?text=${encodeURIComponent(
+                      `Hola ${storeConfig.storeName}! Quiero consultar por impresiones personalizadas o pedidos por mayor.`,
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex rounded-theme bg-secondary px-4 py-2 text-xs font-semibold text-secondary-foreground hover:opacity-90"
+                  >
+                    {storeConfig.features.customOrders.ctaLabel}
+                  </a>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* How it works */}
         <section
           id="how-it-works"

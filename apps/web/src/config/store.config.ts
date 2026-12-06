@@ -5,6 +5,9 @@ export interface StoreConfig {
   locale: string;
   currency: string;
   logoPath: string;
+  ogImagePath?: string;
+  faviconPath?: string;
+  useMockCatalog?: boolean;
   whatsappDemoNumber: string;
   bankDemo: {
     bankName: string;
@@ -19,6 +22,19 @@ export interface StoreConfig {
     ctaLabel: string;
   };
   searchPlaceholder: string;
+  features?: {
+    wholesaleNotice?: {
+      enabled: boolean;
+      title: string;
+      description: string;
+    };
+    customOrders?: {
+      enabled: boolean;
+      title: string;
+      description: string;
+      ctaLabel: string;
+    };
+  };
   socials: {
     instagramUrl?: string;
     facebookUrl?: string;
@@ -26,30 +42,48 @@ export interface StoreConfig {
 }
 
 /**
- * White-label static store configuration.
- * Each fork customizes this file and `src/styles/theme.css` for its client.
+ * White-label configuration for Detalles y Creaciones Palala.
  */
 export const storeConfig: StoreConfig = {
-  storeName: "Margarita",
-  tagline: "Deco Hogar · Bazar & Decoración",
-  description: "Vida en cada detalle del hogar. Sábanas, almohadones, cortinas y objetos de bazar.",
+  storeName: "Merequetengue",
+  tagline: "Detalles y Creaciones",
+  description:
+    "Piezas artesanales en yeso, flores de tela e impresiones personalizadas. Venta minorista y mayorista a pedido.",
   locale: "es-AR",
   currency: "ARS",
-  logoPath: "/brand/logo.jpg",
+  logoPath: "/brand/merequetengue-1_1.jpeg",
+  ogImagePath: "/brand/merequetengue-og.jpeg",
+  faviconPath: "/brand/merequetengue-favicon.jpeg",
+  useMockCatalog: true,
   whatsappDemoNumber: "5491100000000",
   bankDemo: {
     bankName: "Banco Ejemplo",
-    accountHolder: "Margarita Deco Hogar",
-    alias: "MARGARITA.DECO.HOGAR",
+    accountHolder: "Merequetengue Detalles y Creaciones",
+    alias: "MEREQUETENGUE.DECO",
     cbu: "0000000000000000000000",
   },
   hero: {
-    eyebrow: "Bazar & Decoración",
-    title: "Vida en cada detalle del hogar",
+    eyebrow: "Hecho a mano · Minorista y Mayorista",
+    title: "Detalles artesanales en yeso, tela e impresiones",
     subtitle:
-      "Textiles nobles, cortinas, almohadones y piezas de bazar pensadas para crear espacios cálidos y armoniosos.",
-    ctaLabel: "Explorar colección",
+      "Arbolitos, macetitas, portavelas en yeso, flores de tela y diseños impresos personalizados. Cada pieza se elabora con dedicación.",
+    ctaLabel: "Ver catálogo",
   },
-  searchPlaceholder: "Buscar sábanas, cortinas...",
+  searchPlaceholder: "Buscar arbolitos, macetas, flores...",
+  features: {
+    wholesaleNotice: {
+      enabled: true,
+      title: "Pedidos por mayor (elaboración artesanal)",
+      description:
+        "Al ser piezas hechas a mano una por una, los pedidos mayoristas y souvenirs requieren tiempo de elaboración y secado. Consultanos disponibilidad y plazos estimados antes de confirmar.",
+    },
+    customOrders: {
+      enabled: true,
+      title: "Impresiones personalizadas",
+      description:
+        "¿Necesitás tarjetas, etiquetas, cuadros o recuerdos con tu diseño o dedicatoria? Armamos impresiones a medida para combinar con tus piezas de yeso y flores de tela.",
+      ctaLabel: "Consultar diseño personalizado",
+    },
+  },
   socials: {},
 };

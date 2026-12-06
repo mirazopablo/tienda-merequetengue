@@ -1,0 +1,24 @@
+/*
+ * White-label theme tokens for Merequetengue (Detalles y Creaciones).
+ * Palette extracted directly from the brand logo.
+ */
+:root {
+  --brand-primary: #642b52;
+  --brand-primary-hover: #4f2040;
+  --brand-primary-foreground: #ffffff;
+
+  --brand-secondary: #2d4544;
+  --brand-secondary-foreground: #ffffff;
+
+  --brand-accent: #d8b330;
+  --brand-accent-soft: #faf3d7;
+
+  --surface-background: #f7f6f2;
+  --surface-card: #ffffff;
+  --surface-subtle: #eceae4;
+  --surface-foreground: #243433;
+  --surface-muted: #5b6564;
+  --surface-border: #dcd8d0;
+
+  --radius-base: 0.625rem;
+}

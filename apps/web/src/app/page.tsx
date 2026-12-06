@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { StorefrontShell } from "@/components/StorefrontShell";
+import { storeConfig } from "@/config/store.config";
 import { mockCategories, mockProducts } from "@/data/mock-catalog";
 import { getCategories, getProducts, getStoreSettings } from "@/services/api";
 import type { StoreSettings } from "@/types/store";
@@ -9,19 +10,21 @@ async function CatalogLoader() {
   let products = mockProducts;
   let storeSettings: StoreSettings | null = null;
 
-  try {
-    const [apiCategories, apiProducts, apiSettings] = await Promise.all([
-      getCategories(),
-      getProducts(),
-      getStoreSettings(),
-    ]);
-    if (apiProducts.length > 0) {
-      categories = apiCategories;
-      products = apiProducts;
+  if (!storeConfig.useMockCatalog) {
+    try {
+      const [apiCategories, apiProducts, apiSettings] = await Promise.all([
+        getCategories(),
+        getProducts(),
+        getStoreSettings(),
+      ]);
+      if (apiProducts.length > 0) {
+        categories = apiCategories;
+        products = apiProducts;
+      }
+      storeSettings = apiSettings;
+    } catch {
+      // Fallback to mock catalog when the Go API is offline.
     }
-    storeSettings = apiSettings;
-  } catch {
-    // Fallback to mock catalog when the Go API is offline.
   }
 
   return (
