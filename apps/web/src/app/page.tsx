@@ -3,28 +3,34 @@ import { StorefrontShell } from "@/components/StorefrontShell";
 import { storeConfig } from "@/config/store.config";
 import { mockCategories, mockProducts } from "@/data/mock-catalog";
 import { getCategories, getProducts, getStoreSettings } from "@/services/api";
-import type { StoreSettings } from "@/types/store";
+import type { Category, Product, StoreSettings } from "@/types/store";
 
 async function CatalogLoader() {
-  let categories = mockCategories;
-  let products = mockProducts;
+  if (storeConfig.useMockCatalog) {
+    return (
+      <StorefrontShell
+        categories={mockCategories}
+        products={mockProducts}
+        storeSettings={null}
+      />
+    );
+  }
+
+  let categories: Category[] = [];
+  let products: Product[] = [];
   let storeSettings: StoreSettings | null = null;
 
-  if (!storeConfig.useMockCatalog) {
-    try {
-      const [apiCategories, apiProducts, apiSettings] = await Promise.all([
-        getCategories(),
-        getProducts(),
-        getStoreSettings(),
-      ]);
-      if (apiProducts.length > 0) {
-        categories = apiCategories;
-        products = apiProducts;
-      }
-      storeSettings = apiSettings;
-    } catch {
-      // Fallback to mock catalog when the Go API is offline.
-    }
+  try {
+    const [apiCategories, apiProducts, apiSettings] = await Promise.all([
+      getCategories(),
+      getProducts(),
+      getStoreSettings(),
+    ]);
+    categories = apiCategories;
+    products = apiProducts;
+    storeSettings = apiSettings;
+  } catch {
+    // Keep empty state in production if the Go API is temporarily unreachable.
   }
 
   return (
