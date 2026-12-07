@@ -54,7 +54,7 @@ export const storeConfig: StoreConfig = {
   logoPath: "/brand/merequetengue-1_1.jpeg",
   ogImagePath: "/brand/merequetengue-og.jpeg",
   faviconPath: "/brand/merequetengue-favicon.jpeg",
-  useMockCatalog: true,
+  useMockCatalog: false,
   whatsappDemoNumber: "5491100000000",
   bankDemo: {
     bankName: "Banco Ejemplo",
